@@ -1,0 +1,30 @@
+<main class="container">
+  <h1>Películas Populares</h1>
+
+  <div class="movie-grid">
+    @for (movie of movies(); track movie.id) {
+      <div class="movie-card">
+        <a [routerLink]="['/detalle', movie.id]">
+          <img [src]="'https://image.tmdb.org/t/p/w500' + movie.poster_path" [alt]="movie.title">
+        </a>
+        <h3>{{ movie.title }}</h3>
+        <p>⭐ {{ movie.vote_average | number:'1.1-1' }}</p>
+
+        @if (authService.currentUser()) {
+          <div class="actions">
+            <button class="btn-visto" (click)="saveMovie(movie, 'visto')">Visto</button>
+            <button class="btn-pendiente" (click)="saveMovie(movie, 'pendiente')">Pendiente</button>
+          </div>
+        }
+      </div>
+    }
+  </div>
+
+  @if (isLoading()) {
+    <div style="margin-top: 2rem;">
+      <app-loader></app-loader>
+    </div>
+  }
+</main>
+
+<app-notification></app-notification>

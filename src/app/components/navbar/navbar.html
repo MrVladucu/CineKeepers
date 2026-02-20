@@ -1,0 +1,23 @@
+<nav class="navbar">
+  <div class="brand">
+    <a routerLink="/home">Cine-Keepers</a>
+  </div>
+
+  <ul class="nav-links">
+    @if (authService.currentUser()) {
+      <li><a routerLink="/home">Inicio</a></li>
+      <li><a routerLink="/mi-lista">Mi Lista</a></li>
+
+      @if (authService.isAdmin()) {
+        <li><a routerLink="/admin" style="color: #e50914; font-weight: bold;">🛠️ Panel Admin</a></li>
+      }
+
+      <li><span class="user-email">{{ authService.currentUser()?.email }}</span></li>
+      <li><button (click)="logout()" class="btn-logout">Cerrar Sesión</button></li>
+    }
+    @else {
+      <li><a routerLink="/login">Login</a></li>
+      <li><a routerLink="/register">Registro</a></li>
+    }
+  </ul>
+</nav>

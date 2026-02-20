@@ -1,0 +1,20 @@
+<main class="container">
+  @if (isLoading()) {
+    <app-loader></app-loader>
+  } @else if (movie()) {
+    <div class="detail-grid">
+      <img [src]="'https://image.tmdb.org/t/p/w500' + movie().poster_path" [alt]="movie().title">
+      <div class="info">
+        <h1>{{ movie().title }}</h1>
+        <p class="tagline"><i>{{ movie().tagline }}</i></p>
+        <p class="overview">{{ movie().overview }}</p>
+        <div class="meta">
+          <span>📅 {{ movie().release_date }}</span>
+          <span>⏱️ {{ movie().runtime }} min</span>
+          <span>⭐ {{ movie().vote_average | number:'1.1-1' }}</span>
+        </div>
+        <a routerLink="/home" class="btn-back">Volver</a>
+      </div>
+    </div>
+  }
+</main>

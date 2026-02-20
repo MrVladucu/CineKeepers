@@ -1,0 +1,31 @@
+<main class="container">
+  <h1>Mi Colección</h1>
+
+  @if (isLoading()) {
+    <app-loader></app-loader>
+  } @else {
+    <div class="movie-grid">
+      @for (movie of movies(); track movie.id) {
+        <div class="movie-card">
+          <img [src]="'https://image.tmdb.org/t/p/w500' + movie.poster_path" [alt]="movie.title">
+          <h3>{{ movie.title }}</h3>
+
+          <div class="status-badge" [class.visto]="movie.status === 'visto'">
+            {{ movie.status | uppercase }}
+          </div>
+
+          <div class="actions">
+            <button class="btn-toggle" (click)="toggleStatus(movie)">
+              Pasar a {{ movie.status === 'visto' ? 'Pendiente' : 'Visto' }}
+            </button>
+            <button class="btn-delete" (click)="deleteMovie(movie.id)">Eliminar</button>
+          </div>
+        </div>
+      } @empty {
+        <p class="empty-state">Tu lista está vacía. ¡Añade algunas películas en el Inicio!</p>
+      }
+    </div>
+  }
+</main>
+
+<app-notification></app-notification>
