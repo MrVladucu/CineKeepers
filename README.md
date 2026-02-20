@@ -20,4 +20,4 @@
 - **Usuario**: `localhost.unspoiled290@passmail.com` / `111111`
 
 ##  Despliegue
-La aplicación se encuentra desplegada en: **[AQUÍ IRÁ TU URL DE VERCEL/NETLIFY]**
+La aplicación se encuentra desplegada en: **https://cine-keepers.vercel.app/login**
